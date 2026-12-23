@@ -2,22 +2,28 @@
 
 Finds, cleans and tidies what old projects leave on a disk: stale partial downloads, caches, duplicate files and forgotten scripts.
 
-One Python file with nothing to install. It needs Python 3.9 or later and runs on Linux and macOS.
+It works as a skill for AI agents such as Claude Code, or as a plain command. It needs Python 3.9 or later on Linux or macOS, and there is nothing else to install.
 
-## Download
+## Add it to your AI agent
+
+This repository is the skill. Clone it into your agent's skills folder. For Claude Code:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/tvbebroke/leftovers/v1.0.0/leftovers.py
+git clone https://github.com/tvbebroke/leftovers.git ~/.claude/skills/leftovers
+```
+
+Other agents that read `SKILL.md` files work the same way with their own skills folder. Then ask in your own words, for example "what is filling up this disk?" or "tidy the old scripts in my home folder".
+
+[SKILL.md](SKILL.md) tells the agent to measure first, show you a list, and delete only what you approve. These are instructions, not a lock, so keep your agent's own permission prompts on.
+
+## Or use it without an agent
+
+```bash
+curl -fLO https://raw.githubusercontent.com/tvbebroke/leftovers/v1.1.0/leftovers.py
 python3 leftovers.py scan
 ```
 
-Or get everything, tests included:
-
-```bash
-git clone https://github.com/tvbebroke/leftovers.git
-```
-
-## Use
+## Commands
 
 | Command | What it does |
 |---|---|

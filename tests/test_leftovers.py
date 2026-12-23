@@ -1,6 +1,7 @@
 import contextlib
 import io
 import os
+import re
 import sys
 import tempfile
 import time
@@ -172,6 +173,29 @@ class Organise(Base):
     def test_refuses_root(self):
         with mock.patch("os.geteuid", return_value=0), self.assertRaises(SystemExit):
             lo.main(["organise"])
+
+
+class Skill(unittest.TestCase):
+    """SKILL.md must load in agents, and every command it shows must exist."""
+
+    def setUp(self):
+        self.text = (Path(lo.__file__).resolve().parent / "SKILL.md").read_text()
+
+    def test_frontmatter(self):
+        head = self.text.split("---\n")[1]
+        fields = dict(line.split(": ", 1) for line in head.strip().splitlines())
+        self.assertEqual(fields["name"], "leftovers")
+        self.assertLessEqual(len(fields["description"]), 1024)
+        # A colon and space inside a plain YAML value would break the file.
+        for value in fields.values():
+            self.assertNotIn(": ", value)
+
+    def test_commands_parse(self):
+        commands = re.findall(r"python3 TOOL ([^`\n]+)", self.text)
+        self.assertGreaterEqual(len(commands), 6)
+        for c in commands:
+            with self.subTest(c):
+                lo.build_parser().parse_args(re.sub(r"\[(\w+) \.\.\.\]", "x", c).split())
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MB = 1024 * 1024
 DAY = 86400
 PARTIAL_SUFFIXES = (".tmp", ".part", ".partial", ".crdownload", ".download")
